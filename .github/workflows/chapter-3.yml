@@ -1,0 +1,25 @@
+name: Chapter 3
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: python scripts/bootstrap.py
+      - run: python scripts/verify_chapter3.py
+      - name: Check for unignored generated files
+        run: python -c "import subprocess; changes = subprocess.check_output(['git', 'status', '--porcelain'], text=True); raise SystemExit(changes or 0)"
