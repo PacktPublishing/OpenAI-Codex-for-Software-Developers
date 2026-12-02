@@ -2,6 +2,10 @@
 
 Help the reader complete the current chapter activity in the Team Task Triage Board. Read the root [README](README.md) and the activity named by the reader. Ask which activity is active if the request could refer to multiple folders.
 
+## Chapter 2
+
+For the read-only `in_review` investigation, use `Foundations-start`. Inspect the source and tests, report the proposed change and checks, and stop at the prompt’s stopping condition or when the report is ready. Leave setup and edits for Chapter 3.
+
 ## Chapter 3
 
 | Activity | Allowed folder | Change |

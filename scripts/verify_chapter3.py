@@ -5,6 +5,7 @@ import subprocess
 
 from bootstrap import ROOT, VENV_PYTHON
 
+VENV_PYTEST = VENV_PYTHON.with_name("pytest" + VENV_PYTHON.suffix)
 STAGES = ("Foundations-start", "Repository-Orientation-start", "Planning-Tests-start")
 SOLUTIONS = (
     "solutions/chapter-03/foundations",
@@ -13,8 +14,11 @@ SOLUTIONS = (
 )
 REQUIRED = (
     "Planning-Tests-start/REPOSITORY_MAP.md",
+    ".agents/skills/add-task-status/SKILL.md",
     ".agents/skills/orient-repository-with-codex/SKILL.md",
     ".agents/skills/turn-story-into-tested-plan/SKILL.md",
+    ".agents/skills/verify-change/SKILL.md",
+    ".codex/agents/change_reviewer.toml",
     "solutions/chapter-03/README.md",
     "solutions/chapter-03/repository-orientation/REPOSITORY_MAP.md",
     "solutions/chapter-03/planning-tests/FEATURE_PLAN.md",
@@ -32,7 +36,7 @@ def check_project(project: str, expected_tests: int) -> None:
     if not folder.is_dir():
         raise SystemExit(f"Chapter 3 project folder is missing: {project}")
     tests = subprocess.run(
-        [str(VENV_PYTHON), "-m", "pytest", "-q", "--color=no"],
+        [str(VENV_PYTEST), "-q", "--color=no"],
         cwd=folder,
         capture_output=True,
         text=True,
@@ -49,7 +53,7 @@ def check_project(project: str, expected_tests: int) -> None:
 
 
 def main() -> None:
-    if not VENV_PYTHON.is_file():
+    if not VENV_PYTHON.is_file() or not VENV_PYTEST.is_file():
         raise SystemExit("Run scripts/bootstrap.py with Python 3.12 before verifying.")
     for item in REQUIRED:
         if not (ROOT / item).is_file():

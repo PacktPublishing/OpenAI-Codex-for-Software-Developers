@@ -4,16 +4,25 @@ Use a computer with Windows, macOS, or Linux. You’ll need Python 3.12.x, Git, 
 
 ## Get the files
 
-If you already have a local copy, open the folder that contains this guide and skip to the next step.
+If you already cloned the companion, open your local copy and continue to [Install the book dependencies](#install-the-book-dependencies). If you downloaded a ZIP, follow the steps below. To clone the companion, open a terminal in the parent folder where you want to keep the files and run these commands.
 
-On the companion repository’s GitHub page, select **Code** and copy the **HTTPS** URL. Open a terminal in the parent folder where you want to keep the files. Replace `COPIED_URL` with the URL you copied.
-
-```text
-git clone COPIED_URL BookCompanion
+```sh
+git --version
+git clone https://github.com/PacktPublishing/OpenAI-Codex-for-Software-Developers.git BookCompanion
 cd BookCompanion
 ```
 
-Open this folder in your editor. This is the repository root, where you’ll find `README.md` and `AGENTS.md`.
+Open this folder in your editor and Codex. This is the repository root, where you’ll find `README.md`, `AGENTS.md`, and the [three Chapter 3 starter folders](README.md#start-chapter-3). Keep `.agents`, `.codex`, and `.gitignore` with the project.
+
+### If you downloaded a ZIP
+
+Extract the whole archive outside any existing Git repository. Open the extracted folder that contains this guide in your editor and terminal. Keep `.agents`, `.codex`, and `.gitignore`. Run `git status`. If Git says this isn’t a repository, run these commands in the extracted folder to create a local baseline for the diff exercises.
+
+```sh
+git init
+git add .
+git -c user.name="Book Companion Reader" -c user.email="reader@example.invalid" commit -m "Record the book companion baseline"
+```
 
 ## Install the book dependencies
 
@@ -61,7 +70,7 @@ python -m flask --app app init-db
 python -m flask --app app run
 ```
 
-Open the local address printed by Flask, usually `http://127.0.0.1:5000/`. Change Avery’s task from `todo` to `doing`, select **Save**, and check that its status and the summary counts update. Press **Ctrl+C** in the terminal to stop the server before running the checks.
+Open the local address printed by Flask, usually `http://127.0.0.1:5000/`. Find Avery’s task **Draft the setup checklist**, change its status from `todo` to `doing`, and select **Save**. Check that the task shows `doing`, the `todo` count drops by one, and the `doing` count increases by one. Press **Ctrl+C** in the terminal to stop the server before running the checks. Use `--debug` if you want the automatic reload shown in Chapter 3.
 
 ## Check the starting version
 
@@ -83,14 +92,16 @@ python -m ruff check .
 git status --short -- .
 ```
 
-Expect `5 passed`, `All checks passed!`, and no output from Git in a clean checkout. The environment, test caches, and SQLite database are local to your machine.
+Expect `5 passed`, `All checks passed!`, and no output from Git in a clean checkout. With the environment active, the chapter’s `pytest` and `ruff check .` commands also work. The environment, test caches, and SQLite database are local to your machine.
 
 ## Connect Codex
 
 - **Graphical client.** Open the repository root in your editor with the Codex extension or in the local Codex app. Choose the ChatGPT sign-in option and open a chat for the folder.
-- **CLI.** With the Codex CLI installed, open a terminal at the repository root. Run `codex login status`. If you need to sign in, run `codex login` and finish the browser flow. Run `codex` from the root to begin. [Codex resources](https://developers.openai.com/learn/codex)
+- **CLI.** With the Codex CLI installed, open a terminal at the repository root. Run `codex --version` and `codex login status`. If you need to sign in, run `codex login` and finish the browser flow. Run `codex` from the root to begin. [Codex resources](https://developers.openai.com/learn/codex)
 
 Check that Codex can see the right folder. Ask it to name the three Chapter 3 starter folders from `README.md` without editing anything. Then [start the Chapter 3 activities](README.md#start-chapter-3).
+
+If a supplied skill doesn’t appear, confirm that Codex opened the repository root and restart the client. You can also paste the chapter’s full prompt.
 
 ## Troubleshooting
 

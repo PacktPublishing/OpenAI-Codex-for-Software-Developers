@@ -9,4 +9,4 @@ Use the active stage named in the request and the root `AGENTS.md`. For Chapter 
 
 Trace one task-status update as it actually runs. Identify the request handler, validation and persistence, redirect, and the request that renders the board. Cite a path and function or line for every step. Distinguish observed facts, inferences, and open questions.
 
-Draft a concise map in chat. Cover purpose and runtime, a responsibility table, the traced request, likely change points with adjacent tests, and evidence-backed risks with next checks. Stop for review. After approval, save only `Repository-Orientation-start/REPOSITORY_MAP.md`. Keep application, configuration, tests, and database untouched.
+Draft the map in chat in fewer than 900 words. Cover purpose and runtime, a responsibility table, the traced request, likely change points with adjacent tests, and evidence-backed risks with next checks. Stop for review. After approval, save only `Repository-Orientation-start/REPOSITORY_MAP.md`. Keep application, configuration, tests, and database untouched.
