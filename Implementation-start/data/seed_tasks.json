@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Draft the setup checklist",
+    "description": "Write the steps a teammate follows to run the task board locally.",
+    "owner": "Avery",
+    "status": "todo",
+    "priority": "urgent",
+    "notes": "Needs Python, Git, and Codex checks."
+  },
+  {
+    "title": "Add blocked-task filter",
+    "description": "Let teammates focus on tasks that are blocked.",
+    "owner": "Jordan",
+    "status": "doing",
+    "priority": "high",
+    "notes": ""
+  },
+  {
+    "title": "Review generated route changes",
+    "description": "Create a short checklist for route and template diffs.",
+    "owner": "Sam",
+    "status": "blocked",
+    "priority": "medium",
+    "notes": "Waiting for review criteria."
+  },
+  {
+    "title": "Prepare handoff notes",
+    "description": "Ask Codex to summarize what changed, tests run, and risks.",
+    "owner": "Mina",
+    "status": "done",
+    "priority": "low",
+    "notes": "First draft is ready."
+  }
+]

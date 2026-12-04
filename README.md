@@ -10,6 +10,7 @@ Chapter 1 introduces the board and the task contract you’ll use to add a statu
 | --- | --- |
 | Standing project guidance | [AGENTS.md](AGENTS.md) defines the activity boundaries and when Codex should pause for your approval. |
 | Reusable verification skill | [verify-change](.agents/skills/verify-change/SKILL.md) gathers tests, lint, and Git evidence for a change you’ve already made. |
+| Meeting-notes skill | [meeting-notes-summarizer](.agents/skills/meeting-notes-summarizer/SKILL.md) separates decisions, commitments, risks, and open questions. Try it with the [fictional meeting transcript](.agents/skills/meeting-notes-summarizer/examples/sample-client-onboarding-meeting-transcript.md). |
 | Specialist reviewer | [change_reviewer.toml](.codex/agents/change_reviewer.toml) defines the `change_reviewer` role. After making a change, you can ask Codex to use it to review the diff in your active folder and report findings without editing files. |
 
 To try Chapter 2’s investigation prompt in an existing Codex workspace, open the repository root and specify `Foundations-start` as the stage. Ask for the smallest proposed change to support `in_review`, the source and tests that justify it, and any open questions. Ask Codex to inspect only, to report a blocker after three focused attempts if it cannot find the relevant code, and to wait for your decision.
@@ -70,3 +71,11 @@ Run the focused test before the full suite when you change behavior. Compare Git
 ## Chapter 3 solutions
 
 After completing the exercises, compare your work with the [runnable Chapter 3 solutions](solutions/chapter-03/).
+
+## Chapter 4 — Design and implement owner filtering
+
+Write the two service tests in `Planning-Tests-start`, then switch to the supplied `Implementation-start` checkpoint for the service change and the completed filter. [Chapter 4 activities](docs/chapter-04.md)
+
+## Chapter 5 — Debug, extend, review, and refactor
+
+Use `Debugging-Extension-start` for Labs 6 and 7, then switch to `Review-Refactor-start` for Labs 8 and 9. Each folder supplies the baseline for its pair of labs. [Chapter 5 activities and completed example](docs/chapter-05.md)

@@ -26,7 +26,7 @@ git -c user.name="Book Companion Reader" -c user.email="reader@example.invalid" 
 
 ## Install the book dependencies
 
-Run your system’s commands from the repository root. The first command should report Python 3.12.x. Setup creates a virtual environment named `.venv` inside the repository and installs the packages for all three activities. Continue when it prints `Setup complete`.
+Run your system’s commands from the repository root. The first command should report Python 3.12.x. Setup creates a virtual environment named `.venv` inside the repository and installs the task-board dependencies shared by the exercises. Continue when it prints `Setup complete`.
 
 ### Windows PowerShell
 
